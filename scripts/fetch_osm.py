@@ -94,6 +94,9 @@ def main():
     (
       nwr["club"="scout"](area.nl);
       nwr["tourism"="camp_site"]["scout"="yes"](area.nl);
+      nwr["tourism"="camp_site"]["name"~"Scouting|Labelterrein|Gilwell",i](area.nl);
+      nwr["tourism"="camp_site"]["operator"~"Scouting",i](area.nl);
+      nwr["office"]["operator"~"Scouting",i](area.nl);
       nwr["amenity"="community_centre"]["name"~"Scouting",i](area.nl);
     );
     out center geom;
