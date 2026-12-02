@@ -551,10 +551,11 @@
   const brandLogo = document.querySelector(".brand-logo");
   const secretTargets = [brandLogo, detailKazerne].filter(Boolean);
   secretTargets.forEach((el) => {
+    el.style.touchAction = "manipulation";
     el.addEventListener("click", () => {
       logoTaps++;
       clearTimeout(logoTapTimer);
-      logoTapTimer = setTimeout(() => { logoTaps = 0; }, 2000);
+      logoTapTimer = setTimeout(() => { logoTaps = 0; }, 2500);
       if (logoTaps >= 5) {
         logoTaps = 0;
         const next = localStorage.getItem("show_tomtom") === "1" ? "0" : "1";
@@ -562,6 +563,20 @@
         syncTomTomBtn();
       }
     });
+  });
+
+  let mapTaps = 0;
+  let mapTapTimer = null;
+  map.on("click", () => {
+    mapTaps++;
+    clearTimeout(mapTapTimer);
+    mapTapTimer = setTimeout(() => { mapTaps = 0; }, 3000);
+    if (mapTaps >= 7) {
+      mapTaps = 0;
+      const next = localStorage.getItem("show_tomtom") === "1" ? "0" : "1";
+      localStorage.setItem("show_tomtom", next);
+      syncTomTomBtn();
+    }
   });
 
   applyLanguage(currentLang);
