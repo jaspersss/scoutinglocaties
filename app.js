@@ -11,52 +11,46 @@
 
   const UI_I18N = {
     nl: {
-      subtitle: "OpenStreetMap Kazerne Navigator",
-      searchPlaceholder: "Zoek kazerne, gebouwnr, naam of huisnr...",
-      allSites: "— Alle defensielocaties —",
+      subtitle: "OpenStreetMap Scouting Navigator",
+      searchPlaceholder: "Zoek scoutinggroep, plaats of kampterrein...",
       back: "← Terug naar resultaten",
       gmaps: "Open in Google Maps",
-      pdf: "Download PDF (hele kazerne)",
-      invite: "Maak uitnodiging (PDF)",
-      noResults: "Geen gebouwen gevonden.",
+      pdf: "Download PDF (locatiekaart)",
+      noResults: "Geen locaties gevonden.",
       results: "resultaten",
       resultsMore: "150+ resultaten (verfijn zoekopdracht)",
       updated: "OSM-data bijgewerkt",
       sites: "locaties",
-      buildings: "gebouwen",
-      buildingPrefix: "Gebouw",
+      buildings: "locaties",
+      buildingPrefix: "Locatie",
     },
     de: {
-      subtitle: "OpenStreetMap Kasernen-Navigator",
-      searchPlaceholder: "Kaserne, Gebäudenr., Name suchen...",
-      allSites: "— Alle Standorte —",
+      subtitle: "OpenStreetMap Pfadfinder-Navigator",
+      searchPlaceholder: "Pfadfindergruppe, Ort oder Zeltplatz suchen...",
       back: "← Zurück zu den Ergebnissen",
       gmaps: "In Google Maps öffnen",
-      pdf: "PDF herunterladen (ganze Kaserne)",
-      invite: "Einladung erstellen (PDF)",
-      noResults: "Keine Gebäude gefunden.",
+      pdf: "PDF herunterladen (Standortkarte)",
+      noResults: "Keine Orte gefunden.",
       results: "Ergebnisse",
       resultsMore: "150+ Ergebnisse (Suche verfeinern)",
       updated: "OSM-Daten aktualisiert",
       sites: "Standorte",
-      buildings: "Gebäude",
-      buildingPrefix: "Gebäude",
+      buildings: "Standorte",
+      buildingPrefix: "Standort",
     },
     en: {
-      subtitle: "OpenStreetMap Base Navigator",
-      searchPlaceholder: "Search base, building no., name...",
-      allSites: "— All military sites —",
+      subtitle: "OpenStreetMap Scouting Navigator",
+      searchPlaceholder: "Search scout group, city or campsite...",
       back: "← Back to results",
       gmaps: "Open in Google Maps",
-      pdf: "Download PDF (entire base)",
-      invite: "Create invitation (PDF)",
-      noResults: "No buildings found.",
+      pdf: "Download PDF (location map)",
+      noResults: "No locations found.",
       results: "results",
       resultsMore: "150+ results (refine search)",
       updated: "OSM data updated",
-      sites: "sites",
-      buildings: "buildings",
-      buildingPrefix: "Building",
+      sites: "locations",
+      buildings: "locations",
+      buildingPrefix: "Location",
     },
   };
 
@@ -67,18 +61,11 @@
     const sub = document.getElementById("uiSubtitle");
     if (sub) sub.textContent = t.subtitle;
     searchInput.placeholder = t.searchPlaceholder;
-    if (kazerneSelect.options[0]) kazerneSelect.options[0].textContent = t.allSites;
     backToResultsBtn.textContent = t.back;
     const gmSpan = btnGmapsBuilding.querySelector("span");
     if (gmSpan) gmSpan.textContent = t.gmaps;
     const pdfSpan = btnPrint.querySelector("span");
     if (pdfSpan) pdfSpan.textContent = t.pdf;
-    const invSpan = btnInvite.querySelector("span");
-    if (invSpan) invSpan.textContent = t.invite;
-    if (invLang) invLang.value = currentLang;
-    document.querySelectorAll(".lang-btn").forEach((b) => {
-      b.classList.toggle("active", b.dataset.lang === currentLang);
-    });
     if (indexItems.length > 0) filterResults();
   }
 

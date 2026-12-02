@@ -382,7 +382,7 @@
       : `Navigatie GPS: ${building.lat.toFixed(5)}, ${building.lon.toFixed(5)}`;
 
     // Header
-    drawRect(cmds, 15, 14, 180, 24, [0.106, 0.302, 0.243], null);
+    drawRect(cmds, 15, 14, 180, 24, [0.118, 0.227, 0.541], null);
     drawText(cmds, "F2", 16, 20, 22, `${site.name} — ${label}`, "left", [1, 1, 1]);
     drawText(cmds, "F1", 10, 20, 30, subHeader, "left", [0.85, 0.92, 0.88]);
 

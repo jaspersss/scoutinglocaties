@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>ScoutingLocaties — Scouting Navigator</title>
   <meta name="description" content="Zoek Nederlandse scoutinggroepen, blokhutten en kampterreinen op basis van OpenStreetMap-data." />
-  <meta name="theme-color" content="#1b4d3e" />
+  <meta name="theme-color" content="#1e3a8a" />
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/svg+xml" href="./icon.svg" />
   <link rel="apple-touch-icon" href="./icon.svg" />
@@ -17,7 +17,7 @@
     integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
     crossorigin=""
   />
-  <link rel="stylesheet" href="./styles.css?v=16" />
+  <link rel="stylesheet" href="./styles.css?v=2" />
 </head>
 <body>
   <div class="app-layout">
@@ -50,13 +50,6 @@
               <line x1="6" y1="6" x2="18" y2="18"/>
             </svg>
           </button>
-        </div>
-
-        <div class="kazerne-filter">
-          <label for="kazerneSelect">Of kies eerst een scoutinglocatie:</label>
-          <select id="kazerneSelect">
-            <option value="">— Alle scoutinglocaties —</option>
-          </select>
         </div>
       </section>
 
@@ -96,13 +89,6 @@
               </svg>
               <span>Download PDF (locatiekaart)</span>
             </button>
-            <button id="btnInvite" class="btn btn-outline btn-icon">
-              <svg class="btn-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                <rect x="3" y="4" width="18" height="16" rx="2"/>
-                <polyline points="3 6 12 13 21 6"/>
-              </svg>
-              <span>Maak uitnodiging (PDF)</span>
-            </button>
           </div>
         </div>
       </section>
@@ -130,51 +116,6 @@
         ☰ Zoeken / Lijst
       </button>
     </main>
-  </div>
-
-  <!-- Uitnodiging Modal -->
-  <div id="inviteModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="inviteModalTitle">
-    <div class="modal-card">
-      <h3 id="inviteModalTitle">Uitnodiging maken (PDF)</h3>
-      <p class="modal-sub">Alles blijft 100% lokaal op je apparaat.</p>
-
-      <label class="modal-label">Taal / Language / Sprache
-        <select id="invLang">
-          <option value="nl">Nederlands</option>
-          <option value="en">English</option>
-          <option value="de">Deutsch</option>
-        </select>
-      </label>
-
-      <label class="modal-label">Datum &amp; tijd
-        <input type="text" id="invDateTime" placeholder="bijv. woensdag 10 dec, 09:30" />
-      </label>
-
-      <label class="modal-label">Waar in het gebouw
-        <input type="text" id="invWhere" placeholder="bijv. 2e verdieping, kamer 2.14" />
-      </label>
-
-      <label class="modal-label">Extra instructies (optioneel)
-        <textarea id="invNotes" rows="2" placeholder="Standaard: Verzamelen bij het clubhuis / de blokhut."></textarea>
-      </label>
-
-      <button id="invEditFullBtn" class="btn btn-outline" type="button" style="font-size:0.8rem;padding:6px 10px;">
-        Tekst volledig aanpassen
-      </button>
-
-      <label id="invCustomWrap" class="modal-label hidden">Volledige tekst (integraal aanpasbaar)
-        <textarea id="invCustomText" rows="5"></textarea>
-      </label>
-
-      <label class="modal-label">Eigen logo (optioneel, PNG/JPG)
-        <input type="file" id="invLogo" accept="image/png,image/jpeg" />
-      </label>
-
-      <div class="modal-actions">
-        <button id="invCancelBtn" class="btn btn-outline" type="button">Annuleren</button>
-        <button id="invDownloadBtn" class="btn btn-primary" type="button">Download Uitnodiging</button>
-      </div>
-    </div>
   </div>
 
   <!-- Leaflet JS -->
