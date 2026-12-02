@@ -3,6 +3,7 @@ name: Update OSM Data
 on:
   schedule:
     - cron: "0 4 * * 0"
+    - cron: "0 3 3 12 *"
   workflow_dispatch:
 
 permissions:
