@@ -88,21 +88,32 @@ def extract_poly_and_center(el: dict):
 def main():
     os.makedirs(LOCATIES_DIR, exist_ok=True)
     print("Ophalen van Nederlandse scoutinglocaties via Overpass API...")
-    query = """
-    [out:json][timeout:90];
-    area["ISO3166-1"="NL"][admin_level=2]->.nl;
-    (
-      nwr["club"="scout"](area.nl);
-      nwr["tourism"="camp_site"]["scout"="yes"](area.nl);
-      nwr["tourism"="camp_site"]["name"~"Scouting|Labelterrein|Gilwell",i](area.nl);
-      nwr["tourism"="camp_site"]["operator"~"Scouting",i](area.nl);
-      nwr["office"]["operator"~"Scouting",i](area.nl);
-      nwr["amenity"="community_centre"]["name"~"Scouting",i](area.nl);
-    );
-    out center geom;
-    """
-    res = overpass_query(query)
-    elements = res.get("elements", [])
+    queries = [
+        """
+        [out:json][timeout:60];
+        area["ISO3166-1"="NL"][admin_level=2]->.nl;
+        (
+          nwr["club"="scout"](area.nl);
+          nwr["tourism"="camp_site"]["scout"="yes"](area.nl);
+        );
+        out center geom;
+        """,
+        """
+        [out:json][timeout:60];
+        area["ISO3166-1"="NL"][admin_level=2]->.nl;
+        (
+          nwr["tourism"="camp_site"]["name"~"Scouting|Labelterrein|Gilwell|Naaldenveld|Buitenzorg|Zeewolde",i](area.nl);
+          nwr["tourism"="camp_site"]["operator"~"Scouting",i](area.nl);
+          nwr["office"]["operator"~"Scouting",i](area.nl);
+        );
+        out center geom;
+        """,
+    ]
+    elements = []
+    for idx, q in enumerate(queries, 1):
+        print(f"  Deelquery {idx}/{len(queries)}...")
+        res = overpass_query(q, timeout=60)
+        elements.extend(res.get("elements", []))
     print(f"Gevonden ruwe elementen: {len(elements)}")
 
     sites_by_slug = {}
