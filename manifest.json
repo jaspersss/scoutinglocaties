@@ -1,0 +1,17 @@
+{
+  "name": "ScoutingLocaties — Scouting Navigator",
+  "short_name": "ScoutingLocaties",
+  "description": "Privacyvriendelijke navigator voor alle Nederlandse scoutinglocaties en kampterreinen op basis van OpenStreetMap.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0f172a",
+  "theme_color": "#1b4d3e",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
