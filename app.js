@@ -233,7 +233,7 @@
       li.className = "result-item";
       li.innerHTML = `
         <div class="result-title">${escapeHtml(formatBuildingTitle(item))}</div>
-        <div class="result-sub">${escapeHtml(item.kazerne)}${item.huisnummer ? ` • Huisnr. ${escapeHtml(item.huisnummer)}` : ""}</div>
+        ${item.plaats ? `<div class="result-sub">${escapeHtml(item.plaats)}</div>` : ""}
       `;
       li.addEventListener("click", () => selectBuilding(item));
       frag.appendChild(li);
