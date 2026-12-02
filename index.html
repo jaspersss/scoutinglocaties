@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>ScoutingLocaties — Scouting Navigator</title>
+  <meta name="description" content="Zoek Nederlandse scoutinggroepen, blokhutten en kampterreinen op basis van OpenStreetMap-data." />
+  <meta name="theme-color" content="#1b4d3e" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="apple-touch-icon" href="./icon.svg" />
+
+  <!-- Leaflet CSS -->
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+    crossorigin=""
+  />
+  <link rel="stylesheet" href="./styles.css?v=16" />
+</head>
+<body>
+  <div class="app-layout">
+    <!-- Sidebar / Mobile Drawer -->
+    <aside class="sidebar" id="sidebar">
+      <header class="brand-header">
+        <div class="brand-title">
+          <img src="./icon.svg" alt="ScoutingLocaties logo" class="brand-logo" />
+          <div>
+            <h1>ScoutingLocaties</h1>
+            <p class="subtitle" id="uiSubtitle">OpenStreetMap Scouting Navigator</p>
+          </div>
+        </div>
+        <div class="data-status" id="dataStatus">Laden...</div>
+      </header>
+
+      <!-- Zoeksectie -->
+      <section class="search-section">
+        <div class="search-box">
+          <input
+            type="search"
+            id="searchInput"
+            placeholder="Zoek scoutinggroep, plaats of kampterrein..."
+            autocomplete="off"
+            aria-label="Zoek scoutinglocatie"
+          />
+          <button id="clearSearchBtn" class="clear-btn hidden" title="Wis zoekopdracht" aria-label="Wis zoekopdracht">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18"/>
+              <line x1="6" y1="6" x2="18" y2="18"/>
+            </svg>
+          </button>
+        </div>
+
+        <div class="kazerne-filter">
+          <label for="kazerneSelect">Of kies eerst een scoutinglocatie:</label>
+          <select id="kazerneSelect">
+            <option value="">— Alle scoutinglocaties —</option>
+          </select>
+        </div>
+      </section>
+
+      <!-- Resultatenlijst -->
+      <section class="results-section" id="resultsSection">
+        <div class="results-header">
+          <span id="resultsCount">0 resultaten</span>
+        </div>
+        <ul class="results-list" id="resultsList"></ul>
+      </section>
+
+      <!-- Geselecteerd gebouw details -->
+      <section class="detail-panel hidden" id="detailPanel">
+        <button class="back-btn" id="backToResultsBtn">← Terug naar resultaten</button>
+
+        <div class="detail-card">
+          <span class="badge" id="detailKazerne"></span>
+          <h2 id="detailTitle"></h2>
+          <p class="detail-meta" id="detailMeta"></p>
+
+          <div class="coords-box" id="coordsBox"></div>
+
+          <div class="action-buttons">
+            <a id="btnGmapsBuilding" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-icon">
+              <svg class="btn-svg" viewBox="0 0 24 24" aria-hidden="true">
+                <path fill="#EA4335" d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/>
+                <circle fill="#FFFFFF" cx="12" cy="9" r="2.6"/>
+              </svg>
+              <span>Open in Google Maps</span>
+            </a>
+            <button id="btnPrint" class="btn btn-outline btn-icon">
+              <svg class="btn-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                <polyline points="14 2 14 8 20 8"/>
+                <line x1="12" y1="18" x2="12" y2="12"/>
+                <polyline points="9 15 12 18 15 15"/>
+              </svg>
+              <span>Download PDF (locatiekaart)</span>
+            </button>
+            <button id="btnInvite" class="btn btn-outline btn-icon">
+              <svg class="btn-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <rect x="3" y="4" width="18" height="16" rx="2"/>
+                <polyline points="3 6 12 13 21 6"/>
+              </svg>
+              <span>Maak uitnodiging (PDF)</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <footer class="sidebar-footer">
+        Uitsluitend publieke <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a>-data.<br />Geen cookies of trackers. • <a href="https://github.com/jaspersss/scoutinglocaties/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT-licentie</a>
+        <a href="https://github.com/jaspersss/scoutinglocaties" target="_blank" rel="noopener noreferrer" title="Bekijk op GitHub" aria-label="Bekijk ScoutingLocaties op GitHub" style="display:inline-flex;vertical-align:middle;margin-left:6px;color:inherit;">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/>
+          </svg>
+        </a>
+      </footer>
+    </aside>
+
+    <!-- Print-only Header & Info -->
+    <div class="print-header" id="printHeader">
+      <h1 id="printTitle">KazNav — Routekaart</h1>
+      <div class="print-info" id="printInfo"></div>
+    </div>
+
+    <!-- Kaart -->
+    <main class="map-container">
+      <div id="map"></div>
+      <button id="mobileToggleBtn" class="mobile-toggle-btn hidden" aria-label="Toon lijst">
+        ☰ Zoeken / Lijst
+      </button>
+    </main>
+  </div>
+
+  <!-- Uitnodiging Modal -->
+  <div id="inviteModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="inviteModalTitle">
+    <div class="modal-card">
+      <h3 id="inviteModalTitle">Uitnodiging maken (PDF)</h3>
+      <p class="modal-sub">Alles blijft 100% lokaal op je apparaat.</p>
+
+      <label class="modal-label">Taal / Language / Sprache
+        <select id="invLang">
+          <option value="nl">Nederlands</option>
+          <option value="en">English</option>
+          <option value="de">Deutsch</option>
+        </select>
+      </label>
+
+      <label class="modal-label">Datum &amp; tijd
+        <input type="text" id="invDateTime" placeholder="bijv. woensdag 10 dec, 09:30" />
+      </label>
+
+      <label class="modal-label">Waar in het gebouw
+        <input type="text" id="invWhere" placeholder="bijv. 2e verdieping, kamer 2.14" />
+      </label>
+
+      <label class="modal-label">Extra instructies (optioneel)
+        <textarea id="invNotes" rows="2" placeholder="Standaard: Verzamelen bij het clubhuis / de blokhut."></textarea>
+      </label>
+
+      <button id="invEditFullBtn" class="btn btn-outline" type="button" style="font-size:0.8rem;padding:6px 10px;">
+        Tekst volledig aanpassen
+      </button>
+
+      <label id="invCustomWrap" class="modal-label hidden">Volledige tekst (integraal aanpasbaar)
+        <textarea id="invCustomText" rows="5"></textarea>
+      </label>
+
+      <label class="modal-label">Eigen logo (optioneel, PNG/JPG)
+        <input type="file" id="invLogo" accept="image/png,image/jpeg" />
+      </label>
+
+      <div class="modal-actions">
+        <button id="invCancelBtn" class="btn btn-outline" type="button">Annuleren</button>
+        <button id="invDownloadBtn" class="btn btn-primary" type="button">Download Uitnodiging</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Leaflet JS -->
+  <script
+    src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+    crossorigin=""
+  ></script>
+  <script src="./pdf.js?v=24"></script>
+  <script src="./app.js?v=17"></script>
+</body>
+</html>
