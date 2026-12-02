@@ -93,6 +93,7 @@
   const detailMeta = document.getElementById("detailMeta");
   const coordsBox = document.getElementById("coordsBox");
   const btnGmapsBuilding = document.getElementById("btnGmapsBuilding");
+  const btnTomTom = document.getElementById("btnTomTom");
   const btnPrint = document.getElementById("btnPrint");
   const btnInvite = document.getElementById("btnInvite");
   const inviteModal = document.getElementById("inviteModal");
@@ -373,6 +374,9 @@
     `;
 
     btnGmapsBuilding.href = `https://www.google.com/maps/search/?api=1&query=${currentBuilding.lat},${currentBuilding.lon}`;
+    if (btnTomTom) {
+      btnTomTom.href = `tomtomgo://x-callback-url/navigate?destination=${currentBuilding.lat},${currentBuilding.lon}`;
+    }
 
     // Update Print Header
     printTitle.textContent = `${currentSite.name} — ${bLabel}`;
@@ -530,6 +534,34 @@
   document.querySelectorAll(".lang-btn").forEach((btn) => {
     btn.addEventListener("click", () => applyLanguage(btn.dataset.lang));
   });
+
+  // Secret TomTom toggle (5x tap on logo or ?tomtom=1)
+  if (new URLSearchParams(window.location.search).get("tomtom") === "1") {
+    localStorage.setItem("show_tomtom", "1");
+  }
+  function syncTomTomBtn() {
+    if (btnTomTom) {
+      btnTomTom.classList.toggle("hidden", localStorage.getItem("show_tomtom") !== "1");
+    }
+  }
+  syncTomTomBtn();
+
+  let logoTaps = 0;
+  let logoTapTimer = null;
+  const brandLogo = document.querySelector(".brand-logo");
+  if (brandLogo) {
+    brandLogo.addEventListener("click", () => {
+      logoTaps++;
+      clearTimeout(logoTapTimer);
+      logoTapTimer = setTimeout(() => { logoTaps = 0; }, 2000);
+      if (logoTaps >= 5) {
+        logoTaps = 0;
+        const next = localStorage.getItem("show_tomtom") === "1" ? "0" : "1";
+        localStorage.setItem("show_tomtom", next);
+        syncTomTomBtn();
+      }
+    });
+  }
 
   applyLanguage(currentLang);
   init();
