@@ -151,7 +151,7 @@
       const opt = document.createElement("option");
       opt.value = slug;
       opt.textContent = name;
-      kazerneSelect.appendChild(opt);
+      if (kazerneSelect) kazerneSelect.appendChild(opt);
     }
   }
 
@@ -173,7 +173,7 @@
 
   function filterResults() {
     const q = searchInput.value.trim().toLowerCase();
-    const selectedSlug = kazerneSelect.value;
+    const selectedSlug = kazerneSelect ? kazerneSelect.value : "";
 
     clearSearchBtn.classList.toggle("hidden", q.length === 0);
 
@@ -416,7 +416,7 @@
     filterResults();
   });
 
-  kazerneSelect.addEventListener("change", () => {
+  if (kazerneSelect) kazerneSelect.addEventListener("change", () => {
     filterResults();
     showSiteOnMap(kazerneSelect.value);
     if (window.innerWidth <= 768) {
@@ -453,14 +453,14 @@
     window.downloadKazNavPdf(currentSite, currentBuilding, bLabel);
   });
 
-  btnInvite.addEventListener("click", () => {
+  if (btnInvite) btnInvite.addEventListener("click", () => {
     if (!currentSite || !currentBuilding) return;
     invCustomWrap.classList.add("hidden");
     invCustomText.value = "";
     inviteModal.classList.remove("hidden");
   });
 
-  invEditFullBtn.addEventListener("click", () => {
+  if (invEditFullBtn) invEditFullBtn.addEventListener("click", () => {
     const lang = invLang.value || "nl";
     const labels = {
       nl: ["Datum & tijd", "Locatie in gebouw", "Instructie: Geldig legitimatiebewijs meenemen, melden bij de wacht."],
@@ -476,15 +476,15 @@
     invCustomWrap.classList.remove("hidden");
   });
 
-  invCancelBtn.addEventListener("click", () => {
+  if (invCancelBtn) invCancelBtn.addEventListener("click", () => {
     inviteModal.classList.add("hidden");
   });
 
-  inviteModal.addEventListener("click", (e) => {
+  if (inviteModal) inviteModal.addEventListener("click", (e) => {
     if (e.target === inviteModal) inviteModal.classList.add("hidden");
   });
 
-  invDownloadBtn.addEventListener("click", async () => {
+  if (invDownloadBtn) invDownloadBtn.addEventListener("click", async () => {
     if (!currentSite || !currentBuilding) return;
     const bLabel = formatBuildingTitle({
       id: currentBuilding.id,
