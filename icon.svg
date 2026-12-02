@@ -1,5 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192">
-  <rect width="192" height="192" rx="36" fill="#1e3a8a"/>
-  <circle cx="96" cy="96" r="68" fill="#2563eb" stroke="#eab308" stroke-width="5"/>
-  <path d="M96 42c-10 18-16 32-16 44 0 10 6 16 12 18-8 2-18 0-24-8-6 12-4 24 6 32 8 6 16 6 22 4v18h8v-18c6 2 14 2 22-4 10-8 12-20 6-32-6 8-16 10-24 8 6-2 12-8 12-18 0-12-6-26-16-44z" fill="#facc15"/>
+  <rect width="192" height="192" rx="40" fill="#1e3a8a"/>
+  <rect x="14" y="14" width="164" height="164" rx="30" fill="#2563eb"/>
+  <!-- Route path -->
+  <path d="M56 140 C56 108, 136 118, 136 82" fill="none" stroke="#ffffff" stroke-width="12" stroke-linecap="round" stroke-dasharray="16 14"/>
+  <!-- Start dot -->
+  <circle cx="56" cy="140" r="14" fill="#ffffff"/>
+  <circle cx="56" cy="140" r="6" fill="#2563eb"/>
+  <!-- Destination pin -->
+  <path d="M136 34 C118 34 106 46 106 62 C106 82 136 104 136 104 C136 104 166 82 166 62 C166 46 154 34 136 34 Z" fill="#ffffff"/>
+  <circle cx="136" cy="62" r="11" fill="#1e3a8a"/>
 </svg>
