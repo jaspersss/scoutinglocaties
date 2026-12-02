@@ -382,8 +382,9 @@
       : `Navigatie GPS: ${building.lat.toFixed(5)}, ${building.lon.toFixed(5)}`;
 
     // Header
+    const headerTitle = (label && label !== site.name) ? `${site.name} — ${label}` : site.name;
     drawRect(cmds, 15, 14, 180, 24, [0.118, 0.227, 0.541], null);
-    drawText(cmds, "F2", 16, 20, 22, `${site.name} — ${label}`, "left", [1, 1, 1]);
+    drawText(cmds, "F2", 16, 20, 22, headerTitle, "left", [1, 1, 1]);
     drawText(cmds, "F1", 10, 20, 30, subHeader, "left", [0.85, 0.92, 0.88]);
 
     const I18N = {
@@ -583,7 +584,7 @@
     }[lang];
     drawText(cmds, "F1", 8, 15, 278, t.footer, "left", [0.35, 0.4, 0.45]);
     drawText(cmds, "F1", 7.5, 15, 285, disclaimer, "left", [0.45, 0.5, 0.55]);
-    drawText(cmds, "F1", 8, 195, 285, "https://jaspersss.github.io/scoutinglocaties/", "right", [0.45, 0.5, 0.55]);
+    drawText(cmds, "F1", 7.5, 195, 285, "https://scoutinglocaties.jasperneeleman.nl", "right", [0.45, 0.5, 0.55]);
 
     // Optioneel eigen logo rechtsboven in header
     let logoBin = null;
