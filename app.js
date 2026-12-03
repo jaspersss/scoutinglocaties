@@ -275,7 +275,8 @@
         metaParts.push(`${currentBuilding.street || ""} ${currentBuilding.housenumber || ""}`.trim());
       }
       if (currentBuilding.description) metaParts.push(currentBuilding.description);
-      detailMeta.textContent = metaParts.join(" • ") || "OpenStreetMap-gebouw";
+      detailMeta.style.whiteSpace = "pre-line";
+      detailMeta.textContent = metaParts.join("\n") || "OpenStreetMap-locatie";
 
       drawBuildingOnSite();
     } catch (err) {
