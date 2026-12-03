@@ -105,6 +105,8 @@ def main():
           nwr["tourism"="camp_site"]["name"~"Scouting|Labelterrein|Gilwell|Naaldenveld|Buitenzorg|Zeewolde",i](area.nl);
           nwr["tourism"="camp_site"]["operator"~"Scouting",i](area.nl);
           nwr["office"]["operator"~"Scouting",i](area.nl);
+          nwr["club"="sailing"]["name"~"Scouting|Zeeverkenners|Waterscouting",i](area.nl);
+          nwr["leisure"="marina"]["name"~"Scouting|Zeeverkenners|Waterscouting",i](area.nl);
         );
         out center geom;
         """,
