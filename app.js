@@ -374,9 +374,18 @@
     `;
 
     btnGmapsBuilding.href = `https://www.google.com/maps/search/?api=1&query=${currentBuilding.lat},${currentBuilding.lon}`;
-    if (btnTomTom) {
-      btnTomTom.href = `tomtomgo://x-callback-url/navigate?destination=${currentBuilding.lat},${currentBuilding.lon}`;
-    }
+    const lat = currentBuilding.lat;
+    const lon = currentBuilding.lon;
+    const setHref = (id, url) => {
+      const el = document.getElementById(id);
+      if (el) el.href = url;
+    };
+    setHref("btnTomTom", `tomtomgo://x-callback-url/navigate?destination=${lat},${lon}`);
+    setHref("btnWaze", `https://waze.com/ul?ll=${lat},${lon}&navigate=yes`);
+    setHref("btnFlitsmeister", `flitsmeister://navigate?lat=${lat}&lon=${lon}`);
+    setHref("btnAppleMaps", `https://maps.apple.com/?daddr=${lat},${lon}&dirflg=d`);
+    setHref("btnHere", `https://share.here.com/r/${lat},${lon}`);
+    setHref("btnOsmAnd", `osmandmaps://navigate?lat=${lat}&lon=${lon}`);
 
     // Update Print Header
     printTitle.textContent = `${currentSite.name} — ${bLabel}`;
@@ -535,16 +544,67 @@
     btn.addEventListener("click", () => applyLanguage(btn.dataset.lang));
   });
 
-  // Secret TomTom toggle (5x tap on logo or ?tomtom=1)
+  // Verborgen instellingen-popup (5x tikken op pill of logo)
+  const DEFAULT_PREFS = {
+    gmaps: true,
+    pdf: true,
+    tomtom: false,
+    waze: false,
+    flitsmeister: false,
+    applemaps: false,
+    here: false,
+    osmand: false,
+  };
+  let navPrefs = { ...DEFAULT_PREFS };
+  try {
+    const saved = JSON.parse(localStorage.getItem("nav_prefs") || "{}");
+    navPrefs = { ...DEFAULT_PREFS, ...saved };
+  } catch (e) {}
   if (new URLSearchParams(window.location.search).get("tomtom") === "1") {
-    localStorage.setItem("show_tomtom", "1");
+    navPrefs.tomtom = true;
+    localStorage.setItem("nav_prefs", JSON.stringify(navPrefs));
   }
-  function syncTomTomBtn() {
-    if (btnTomTom) {
-      btnTomTom.classList.toggle("hidden", localStorage.getItem("show_tomtom") !== "1");
+
+  const PREF_MAP = [
+    ["gmaps", "setGmaps", "btnGmapsBuilding"],
+    ["pdf", "setPdf", "btnPrint"],
+    ["tomtom", "setTomTom", "btnTomTom"],
+    ["waze", "setWaze", "btnWaze"],
+    ["flitsmeister", "setFlitsmeister", "btnFlitsmeister"],
+    ["applemaps", "setAppleMaps", "btnAppleMaps"],
+    ["here", "setHere", "btnHere"],
+    ["osmand", "setOsmAnd", "btnOsmAnd"],
+  ];
+
+  function syncActionButtons() {
+    for (const [key, chkId, btnId] of PREF_MAP) {
+      const btn = document.getElementById(btnId);
+      const chk = document.getElementById(chkId);
+      if (btn) btn.classList.toggle("hidden", !navPrefs[key]);
+      if (chk) chk.checked = !!navPrefs[key];
     }
   }
-  syncTomTomBtn();
+  syncActionButtons();
+
+  for (const [key, chkId] of PREF_MAP) {
+    const chk = document.getElementById(chkId);
+    if (chk) {
+      chk.addEventListener("change", () => {
+        navPrefs[key] = chk.checked;
+        localStorage.setItem("nav_prefs", JSON.stringify(navPrefs));
+        syncActionButtons();
+      });
+    }
+  }
+
+  const settingsModal = document.getElementById("settingsModal");
+  const settingsCloseBtn = document.getElementById("settingsCloseBtn");
+  if (settingsCloseBtn && settingsModal) {
+    settingsCloseBtn.addEventListener("click", () => settingsModal.classList.add("hidden"));
+    settingsModal.addEventListener("click", (e) => {
+      if (e.target === settingsModal) settingsModal.classList.add("hidden");
+    });
+  }
 
   let logoTaps = 0;
   let logoTapTimer = null;
@@ -558,25 +618,9 @@
       logoTapTimer = setTimeout(() => { logoTaps = 0; }, 2500);
       if (logoTaps >= 5) {
         logoTaps = 0;
-        const next = localStorage.getItem("show_tomtom") === "1" ? "0" : "1";
-        localStorage.setItem("show_tomtom", next);
-        syncTomTomBtn();
+        if (settingsModal) settingsModal.classList.remove("hidden");
       }
     });
-  });
-
-  let mapTaps = 0;
-  let mapTapTimer = null;
-  map.on("click", () => {
-    mapTaps++;
-    clearTimeout(mapTapTimer);
-    mapTapTimer = setTimeout(() => { mapTaps = 0; }, 3000);
-    if (mapTaps >= 7) {
-      mapTaps = 0;
-      const next = localStorage.getItem("show_tomtom") === "1" ? "0" : "1";
-      localStorage.setItem("show_tomtom", next);
-      syncTomTomBtn();
-    }
   });
 
   applyLanguage(currentLang);
