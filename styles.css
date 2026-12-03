@@ -142,6 +142,11 @@ html, body {
   border-color: var(--primary);
 }
 
+.search-box input::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
 .clear-btn {
   position: absolute;
   right: 8px;
