@@ -288,16 +288,38 @@
       detailMeta.style.whiteSpace = "pre-line";
       detailMeta.textContent = metaParts.join("\n") || "OpenStreetMap-locatie";
 
-      const detailWebsiteWrap = document.getElementById("detailWebsiteWrap");
-      const detailWebsite = document.getElementById("detailWebsite");
+      const contactDetails = document.getElementById("contactDetails");
+      const btnPhone = document.getElementById("btnPhone");
+      const btnEmail = document.getElementById("btnEmail");
+      const btnWebsite = document.getElementById("btnWebsite");
+      const contactHours = document.getElementById("contactHours");
+
+      const phone = currentBuilding.phone || site.phone || "";
+      const email = currentBuilding.email || site.email || "";
       const siteWebsite = currentBuilding.website || site.website || "";
-      if (detailWebsiteWrap && detailWebsite) {
-        if (siteWebsite) {
-          detailWebsite.href = siteWebsite;
-          detailWebsiteWrap.classList.remove("hidden");
-        } else {
-          detailWebsiteWrap.classList.add("hidden");
-        }
+      const hours = currentBuilding.opening_hours || site.opening_hours || "";
+
+      if (btnPhone) {
+        btnPhone.classList.toggle("hidden", !phone);
+        if (phone) btnPhone.href = `tel:${phone.replace(/\s+/g, "")}`;
+      }
+      if (btnEmail) {
+        btnEmail.classList.toggle("hidden", !email);
+        if (email) btnEmail.href = `mailto:${email}`;
+      }
+      if (btnWebsite) {
+        btnWebsite.classList.toggle("hidden", !siteWebsite);
+        if (siteWebsite) btnWebsite.href = siteWebsite;
+      }
+      if (contactHours) {
+        contactHours.classList.toggle("hidden", !hours);
+        contactHours.textContent = hours;
+      }
+
+      if (contactDetails) {
+        const hasContact = !!(phone || email || siteWebsite || hours);
+        contactDetails.classList.toggle("hidden", !hasContact);
+        contactDetails.open = window.innerWidth > 768;
       }
 
       drawBuildingOnSite();

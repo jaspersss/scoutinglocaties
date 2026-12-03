@@ -137,6 +137,8 @@ def main():
         hnr = (tags.get("addr:housenumber") or "").strip()
         desc = (tags.get("description") or "").strip()
         opening_hours = (tags.get("opening_hours") or "").strip()
+        phone = (tags.get("phone") or tags.get("contact:phone") or "").strip()
+        email = (tags.get("email") or tags.get("contact:email") or "").strip()
         website = (tags.get("website") or tags.get("contact:website") or "").strip()
         if website and not website.startswith(("http://", "https://")):
             website = "https://" + website
@@ -150,6 +152,8 @@ def main():
             "housenumber": hnr,
             "description": desc,
             "opening_hours": opening_hours,
+            "phone": phone,
+            "email": email,
             "website": website,
             "lat": lat,
             "lon": lon,
@@ -166,6 +170,8 @@ def main():
             "street": site["street"],
             "description": site["description"],
             "opening_hours": site["opening_hours"],
+            "phone": site["phone"],
+            "email": site["email"],
             "website": site["website"],
             "lat": site["lat"],
             "lon": site["lon"],
@@ -177,6 +183,8 @@ def main():
             "plaats": site["plaats"],
             "type": "scouting",
             "opening_hours": site["opening_hours"],
+            "phone": site["phone"],
+            "email": site["email"],
             "website": site["website"],
             "poly": site["poly"],
             "gates": [],
