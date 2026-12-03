@@ -200,7 +200,8 @@
         const nameLow = (item.gebouw_naam || "").toLowerCase();
         const kazLow = `${item.kazerne || ""} ${item.plaats || ""}`.toLowerCase();
         const isLabel = LABELTERREIN_KEYWORDS.some((kw) => kazLow.includes(kw)) ? "labelterrein labelterreinen" : "";
-        const haystack = `${kazLow} ${refLow} ${nameLow} ${hnrLow} ${noDashHnr} ${isLabel}`;
+        const isShop = kazLow.includes("scoutshop") || (kazLow.includes("zeewolde") && kazLow.includes("scouting nederland")) ? "scoutshop schoutshop" : "";
+        const haystack = `${kazLow} ${refLow} ${nameLow} ${hnrLow} ${noDashHnr} ${isLabel} ${isShop}`;
 
         const allMatch = activeTerms.every((t) => haystack.includes(t));
         if (!allMatch) continue;
