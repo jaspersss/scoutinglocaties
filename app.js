@@ -171,6 +171,11 @@
   }
 
   const STOP_WORDS = new Set(["gebouw", "in", "op", "bij", "te", "de", "het", "van", "naar"]);
+  const LABELTERREIN_KEYWORDS = [
+    "ada's hoeve", "buitenzorg", "naaldenveld", "walrick", "zeewolde",
+    "kijkuit", "dwingeloo", "beekbergen", "biesbosch", "spelderholt",
+    "schoteroog", "roggenbot", "eerde", "labelterrein", "camp_site"
+  ];
 
   function filterResults() {
     const q = searchInput.value.trim().toLowerCase();
@@ -194,7 +199,8 @@
         const shortHnrLow = hnrLow.includes("-") ? hnrLow.split("-").slice(1).join("-") : hnrLow;
         const nameLow = (item.gebouw_naam || "").toLowerCase();
         const kazLow = `${item.kazerne || ""} ${item.plaats || ""}`.toLowerCase();
-        const haystack = `${kazLow} ${refLow} ${nameLow} ${hnrLow} ${noDashHnr}`;
+        const isLabel = LABELTERREIN_KEYWORDS.some((kw) => kazLow.includes(kw)) ? "labelterrein labelterreinen" : "";
+        const haystack = `${kazLow} ${refLow} ${nameLow} ${hnrLow} ${noDashHnr} ${isLabel}`;
 
         const allMatch = activeTerms.every((t) => haystack.includes(t));
         if (!allMatch) continue;
