@@ -69,9 +69,17 @@
           <span class="badge" id="detailKazerne"></span>
           <h2 id="detailTitle"></h2>
           <p class="detail-meta" id="detailMeta"></p>
-          <p class="detail-meta hidden" id="detailWebsiteWrap">
-            <a id="detailWebsite" href="#" target="_blank" rel="noopener noreferrer">Bezoek website</a>
-          </p>
+          <details class="contact-details hidden" id="contactDetails">
+            <summary class="contact-summary">Contact</summary>
+            <div class="contact-body">
+              <div class="contact-actions" id="contactActions">
+                <a id="btnPhone" href="#" class="btn btn-outline btn-sm hidden">Bel</a>
+                <a id="btnEmail" href="#" class="btn btn-outline btn-sm hidden">Mail</a>
+                <a id="btnWebsite" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm hidden">Website</a>
+              </div>
+              <p class="contact-hours hidden" id="contactHours"></p>
+            </div>
+          </details>
 
           <div class="coords-box" id="coordsBox"></div>
 
@@ -169,6 +177,6 @@
     crossorigin=""
   ></script>
   <script src="./pdf.js?v=29"></script>
-  <script src="./app.js?v=34"></script>
+  <script src="./app.js?v=35"></script>
 </body>
 </html>
