@@ -79,6 +79,7 @@ def main():
         if m_city:
             plaats = m_city.group(1).strip()
 
+        website = "https://www.scouting.nl" if "zeewolde" in slug else "https://www.scoutshop.nl/winkels"
         loc_id = f"ss-{st.get('id', slug)}"
         b = {
             "id": loc_id,
@@ -88,6 +89,7 @@ def main():
             "street": "",
             "description": clean_desc,
             "opening_hours": clean_desc,
+            "website": website,
             "lat": lat,
             "lon": lng,
             "poly": [],
@@ -98,6 +100,7 @@ def main():
             "plaats": plaats,
             "type": "scoutshop",
             "opening_hours": clean_desc,
+            "website": website,
             "poly": [],
             "gates": [],
             "buildings": [b],

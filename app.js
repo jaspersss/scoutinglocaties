@@ -282,8 +282,23 @@
         metaParts.push(`${currentBuilding.street || ""} ${currentBuilding.housenumber || ""}`.trim());
       }
       if (currentBuilding.description) metaParts.push(currentBuilding.description);
+      if (currentBuilding.opening_hours && currentBuilding.opening_hours !== currentBuilding.description) {
+        metaParts.push(`Openingstijden: ${currentBuilding.opening_hours}`);
+      }
       detailMeta.style.whiteSpace = "pre-line";
       detailMeta.textContent = metaParts.join("\n") || "OpenStreetMap-locatie";
+
+      const detailWebsiteWrap = document.getElementById("detailWebsiteWrap");
+      const detailWebsite = document.getElementById("detailWebsite");
+      const siteWebsite = currentBuilding.website || site.website || "";
+      if (detailWebsiteWrap && detailWebsite) {
+        if (siteWebsite) {
+          detailWebsite.href = siteWebsite;
+          detailWebsiteWrap.classList.remove("hidden");
+        } else {
+          detailWebsiteWrap.classList.add("hidden");
+        }
+      }
 
       drawBuildingOnSite();
     } catch (err) {
