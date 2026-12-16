@@ -16,8 +16,8 @@ from datetime import datetime, timezone
 
 OVERPASS_MIRRORS = [
     "https://overpass-api.de/api/interpreter",
-    "https://overpass.kumi.systems/api/interpreter",
     "https://maps.mail.ru/osm/tools/overpass/api/interpreter",
+    "https://overpass.private.coffee/api/interpreter",
 ]
 
 OUTPUT_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data")
@@ -103,8 +103,6 @@ def main():
         area["ISO3166-1"="NL"][admin_level=2]->.nl;
         (
           nwr["tourism"="camp_site"]["name"~"Scouting|Labelterrein|Gilwell|Naaldenveld|Buitenzorg|Zeewolde",i](area.nl);
-          nwr["tourism"="camp_site"]["operator"~"Scouting",i](area.nl);
-          nwr["office"]["operator"~"Scouting",i](area.nl);
           nwr["club"="sailing"]["name"~"Scouting|Zeeverkenners|Waterscouting",i](area.nl);
           nwr["leisure"="marina"]["name"~"Scouting|Zeeverkenners|Waterscouting",i](area.nl);
         );
@@ -114,8 +112,13 @@ def main():
     elements = []
     for idx, q in enumerate(queries, 1):
         print(f"  Deelquery {idx}/{len(queries)}...")
-        res = overpass_query(q, timeout=60)
-        elements.extend(res.get("elements", []))
+        try:
+            res = overpass_query(q, timeout=60)
+            elements.extend(res.get("elements", []))
+        except Exception as e:
+            print(f"  [!] Deelquery {idx} overgeslagen na fout: {e}", file=sys.stderr)
+            if idx == 1:
+                raise
     print(f"Gevonden ruwe elementen: {len(elements)}")
 
     sites_by_slug = {}
